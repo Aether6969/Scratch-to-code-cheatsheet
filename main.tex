@@ -1,0 +1,69 @@
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{array}
+
+% colors taken form visual studio, does not look good :( maybe font problem
+\definecolor{keywordcolor}{RGB}{86,156,214}
+\definecolor{stringcolor}{RGB}{214,157,133}
+\definecolor{commentcolor}{RGB}{87,166,74}
+\definecolor{classcolor}{RGB}{78,201,176}
+\definecolor{methodcolor}{RGB}{220,220,170}
+
+\newcommand{\cc}[1]{\color{classcolor}{#1}}
+\newcommand{\mc}[1]{\color{methodcolor}{#1}}
+
+\lstdefinestyle{csharpstyle}
+{
+    language=c++,
+    keywordstyle=\color{keywordcolor},
+    stringstyle=\color{stringcolor},
+    showstringspaces=false,
+    commentstyle=\color{commentcolor},
+    basicstyle=\ttfamily\small,
+    escapeinside={@}{@},
+    breaklines=true,
+    columns=fullflexible
+}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\title{Scratch til code}
+\author{Coding Pirates DIKU}
+\date{February 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{table}
+% show most of the 'Operators' tab
+% add explenations for some blocks 
+\begin{center}
+\begin{tabular}{ | C{0.30\textwidth} | C{0.30\textwidth} | }
+    \hline
+    Scratch block & C\# code \\
+    \hline
+    add & 6 + 7 \\
+    \hline
+    equal & 2 == 2 \\ 
+    \hline
+    \includegraphics[scale=0.8]{blocks/if-block.png} & 
+    \input{snipets/if.tex} \\ 
+    \hline
+    while 4 > 3 & while (4 > 3) \{\} \\
+    \hline
+    define var int & int var = 5 \\
+    \hline
+    define var string & string var = "stuff" \\
+    \hline
+    define var bool & bool var = true \\
+    \hline
+    use var & var > 3 \\
+    \hline
+\end{tabular}
+\end{center}
+
+\end{document}
