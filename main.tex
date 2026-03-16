@@ -12,6 +12,7 @@
 \definecolor{classcolor}{RGB}{78,201,176}
 \definecolor{methodcolor}{RGB}{220,220,170}
 
+\newcommand{\kc}[1]{\color{keywordcolor}{#1}}
 \newcommand{\cc}[1]{\color{classcolor}{#1}}
 \newcommand{\mc}[1]{\color{methodcolor}{#1}}
 
@@ -28,40 +29,74 @@
     columns=fullflexible
 }
 
+\newlength{\tablewidth}
+\setlength{\tablewidth}{0.65\textwidth}
+
 \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
 
-\title{Scratch til code}
-\author{Coding Pirates DIKU}
-\date{February 2026}
+\pagenumbering{gobble}
 
 \begin{document}
 
-\maketitle
+%\centering\section*{Scratch til code}
 
-\section{table}
 % show most of the 'Operators' tab
 % add explenations for some blocks 
 \begin{center}
-\begin{tabular}{ | C{0.30\textwidth} | C{0.30\textwidth} | }
+\begin{tabular}{ | C{\dimexpr \tablewidth / 2} | C{\dimexpr \tablewidth / 2} | }
     \hline
     Scratch block & C\# code \\
     \hline
-    add & 6 + 7 \\
+    \includegraphics[scale=0.8]{blocks/add.png} & 
+    \input{snipets/add.tex} \\
     \hline
-    equal & 2 == 2 \\ 
+    \includegraphics[scale=0.8]{blocks/equals.png} & 
+    \input{snipets/equal.tex} \\
     \hline
-    \includegraphics[scale=0.8]{blocks/if-block.png} & 
+    \hline
+    \multicolumn{2}{| C{\tablewidth} |}{
+    I C\# er alt på linjen efter \texttt{//} inorered, iden 
+    er at man ligesom Scratch kommentare kan skrive noget 
+    til andre som ser koden
+    } \\
+    \hline
+    \includegraphics[scale=0.8]{blocks/comment.png} & 
+    \input{snipets/comment.tex} \\ 
+    \hline
+    \hline
+    \includegraphics[scale=0.8]{blocks/if.png} & 
     \input{snipets/if.tex} \\ 
     \hline
-    while 4 > 3 & while (4 > 3) \{\} \\
+    \includegraphics[scale=0.7]{blocks/while.png} & 
+    \input{snipets/while.tex} \\ 
     \hline
-    define var int & int var = 5 \\
     \hline
-    define var string & string var = "stuff" \\
+    \multicolumn{2}{| C{\tablewidth} |}{
+    I Scratch kan et variable holde alle typer af data tal, 
+    text og sand/falsk, men I C\# skal man angive hvilken 
+    type af data man bruger
+    } \\
     \hline
-    define var bool & bool var = true \\
+    \includegraphics[scale=0.8]{blocks/var_int.png} & 
+    \input{snipets/var_int.tex} \\
     \hline
-    use var & var > 3 \\
+    \includegraphics[scale=0.8]{blocks/var_string.png} & 
+    \input{snipets/var_string.tex} \\
+    \hline
+    \includegraphics[scale=0.8]{blocks/var_bool.png} & 
+    \input{snipets/var_bool.tex} \\
+    \hline
+    \hline
+    \multicolumn{2}{| C{\tablewidth} |}{
+    Istedet for at alle variabler er defineret fra starten 
+    af skal de bruges efter de er defineret
+    } \\
+    \hline
+    use var &
+    \input{snipets/var_use.tex} \\
+    \hline
+    assign var &
+    \input{snipets/var_assign.tex} \\
     \hline
 \end{tabular}
 \end{center}
